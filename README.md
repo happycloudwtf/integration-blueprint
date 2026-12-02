@@ -16,10 +16,10 @@ Universal, agent-agnostic AI skill for designing secure, resilient, replaceable 
 
 ## Installation
 
-This repository is local pending publication. From the project where you want to use the skill, install it with the `skills` CLI (requires Node.js):
+From the project where you want to use the skill, install it with the `skills` CLI (requires Node.js):
 
-```powershell
-npx skills add "E:\OTHER\CODDING\skills\integration-blueprint"
+```bash
+npx skills add happycloudwtf/integration-blueprint
 ```
 
 Or copy [SKILL.md](SKILL.md) into a location supported by your agent, for example:
