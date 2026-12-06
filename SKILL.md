@@ -1,6 +1,6 @@
 ---
 name: integration-blueprint
-description: Design, implement, or review integrations with external APIs, SaaS providers, webhooks, queues, or SDKs. Use when adding a provider adapter, authentication, request mapping, retries, timeouts, idempotency, signature verification, webhook handling, pagination, rate limits, versioning, or failure recovery. Keep application code provider-neutral and make remote failure behavior explicit.
+description: Design, implement, or review integrations with external APIs, SaaS providers, webhooks, queues, or SDKs. Use for provider adapters, authentication, request mapping, retries, timeouts, idempotency, signatures, pagination, rate limits, versioning, or remote failure recovery. Focus on the provider boundary; combine with API contract or event architecture guidance when caller-visible guarantees or delivery design also need work.
 license: MIT
 compatibility: Agent Skills-compatible clients; no runtime dependency.
 metadata:
@@ -13,6 +13,8 @@ metadata:
 > External systems are unreliable boundaries. Make the boundary small, observable, secure, and replaceable.
 
 Use this skill whenever application code communicates with an API, SDK, queue, webhook sender, cloud service, or feature/configuration provider. Inspect the existing repository, official provider documentation, and current integration conventions before editing.
+
+For review or design requests, inspect and report evidence and gaps without changing files or making live calls. For implementation, apply the steps relevant to the affected boundary and update existing tests and operational guidance when their claims change; do not create a full integration package for a small change.
 
 ## Boundary and ownership
 
@@ -77,10 +79,4 @@ When proposing or implementing an integration, report:
 
 ## Documentation and context continuity
 
-Keep documentation current during the work, not in a final cleanup pass. When a change affects behavior, structure, contracts, data, operations, security, or user-visible behavior, update the nearest authoritative project document in the same slice and record the verification result. If no documented claim changed, do not create noise.
-
-Use the project's existing instruction entry point for agent navigation. Prefer one shared root `AGENTS.md` when the project uses it; for Claude Code, respect the existing `CLAUDE.md` and use `@AGENTS.md` only when supported and appropriate; for OpenCode and other clients, follow their documented instruction-file discovery. Do not create duplicate instruction files merely because several clients exist.
-
-In that entry point, maintain a short routing table with concrete links: the exact skill name and URL/path to its `SKILL.md`, the relevant project document path/section, and when to consult it. Link to the actual checked-out file for project-local skills and to a reviewed repository URL or pinned revision for external skills. Links route context; they do not imply that a client will automatically load another skill.
-
-Before handoff or expected context compaction, update the existing issue, plan, PR, or task record with: objective and non-goals; decisions and reasons; exact changed paths; relevant skill/document links; commands and results; unresolved questions; and one concrete next action. Never put secrets, private prompts, or unverified assumptions in these records. On resume, read the project instruction entry point, then the task record and only the linked sources needed for the next action. Confirm important facts against the current files and diff; treat summaries as pointers, not authority.
+Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
